@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seleção das IAs — Convocação 2026 · Técnico: Raphael Meres</title>
+<meta name="description" content="A escalação oficial das ferramentas de IA que formam o time titular. Convocação por Raphael Meres.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg-night: #06100A;
+    --bg-deep:  #0A1812;
+    --bg-card:  #0F1F18;
+    --line:     rgba(250, 250, 248, 0.10);
+    --line-strong: rgba(250, 250, 248, 0.22);
+
+    --cream:    #FAFAF8;
+    --muted:    #A8B3AD;
+    --dim:      #5C6962;
+
+    --field-dark:  #1B5C36;
+    --field-mid:   #237548;
+    --field-light: #2B8A55;
+
+    --gold:    #F5D547;
+    --cyan:    #34C4F9;
+    --violet:  #8D80EC;
+    --magenta: #E63DE0;
+
+    --gradient: linear-gradient(135deg, #34C4F9 0%, #8D80EC 50%, #E63DE0 100%);
+
+    --font-display: 'Bebas Neue', 'Satoshi', sans-serif;
+    --font-body:    'Satoshi', -apple-system, system-ui, sans-serif;
+    --font-mono:    'JetBrains Mono', 'SF Mono', Menlo, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--bg-night);
+    color: var(--cream);
+    line-height: 1.55;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection { background: var(--gold); color: var(--bg-night); }
+
+  /* ============ NAV ============ */
+  nav.top {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 50;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    background: rgba(6, 16, 10, 0.72);
+    border-bottom: 1px solid var(--line);
+  }
+  nav.top .inner {
+    max-width: 1320px; margin: 0 auto;
+    padding: 18px 40px;
+    display: flex; align-items: center; justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  nav.top .brand { display: flex; align-items: center; gap: 12px; color: var(--cream); }
+  nav.top .brand .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--gradient);
+    box-shadow: 0 0 12px rgba(141, 128, 236, 0.6);
+  }
+  nav.top .links { display: flex; gap: 28px; color: var(--muted); }
+  nav.top .links a { color: var(--muted); text-decoration: none; transition: color .2s; }
+  nav.top .links a:hover { color: var(--cream); }
+  @media (max-width: 720px) {
+    nav.top .links { display: none; }
+    nav.top .inner { padding: 16px 24px; }
+  }
+
+  /* ============ HERO ============ */
+  .hero {
+    min-height: 100vh;
+    position: relative;
+    padding: 140px 40px 80px;
+    display: flex; flex-direction: column; justify-content: center;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 50% at 80% 0%, rgba(52, 196, 249, 0.10), transparent 70%),
+      radial-gradient(ellipse 60% 50% at 20% 100%, rgba(230, 61, 224, 0.10), transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(250,250,248,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(250,250,248,0.03) 1px, transparent 1px);
+    background-size: 80px 80px;
+    pointer-events: none;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+  }
+
+  .hero .inner {
+    position: relative;
+    max-width: 1320px; margin: 0 auto;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 60px;
+    align-items: end;
+  }
+
+  .hero .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.24em;
+    color: var(--gold);
+    text-transform: uppercase;
+    display: inline-flex; align-items: center; gap: 14px;
+    margin-bottom: 32px;
+  }
+  .hero .eyebrow::before {
+    content: ''; width: 36px; height: 1px; background: var(--gold);
+  }
+
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(72px, 13vw, 220px);
+    line-height: 0.86;
+    letter-spacing: -0.01em;
+    color: var(--cream);
+    margin-bottom: 8px;
+  }
+  .hero h1 .ias {
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-style: italic;
+  }
+
+  .hero .sub {
+    font-family: var(--font-display);
+    font-size: clamp(20px, 2.4vw, 36px);
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin-bottom: 40px;
+  }
+
+  .hero .meta {
+    display: flex; flex-wrap: wrap; gap: 40px;
+    padding-top: 32px;
+    border-top: 1px solid var(--line);
+    max-width: 800px;
+  }
+  .hero .meta .item .label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--dim);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .hero .meta .item .val {
+    font-family: var(--font-display);
+    font-size: 28px;
+    letter-spacing: 0.04em;
+    color: var(--cream);
+  }
+  .hero .meta .item .val.gold { color: var(--gold); }
+
+  .hero .stamp {
+    font-family: var(--font-mono);
+    text-align: right;
+    color: var(--dim);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    line-height: 1.8;
+  }
+  .hero .stamp .big {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 56px;
+    color: var(--cream);
+    letter-spacing: 0;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  @media (max-width: 900px) {
+    .hero .inner { grid-template-columns: 1fr; gap: 32px; }
+    .hero .stamp { text-align: left; }
+    .hero { padding: 110px 24px 60px; }
+  }
+
+  /* ============ SECTION TITLE ============ */
+  .sec {
+    padding: 120px 40px;
+    max-width: 1320px; margin: 0 auto;
+    position: relative;
+  }
+  .sec-head {
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: 24px; flex-wrap: wrap;
+    padding-bottom: 32px; margin-bottom: 60px;
+    border-bottom: 1px solid var(--line);
+  }
+  .sec-head .left { display: flex; align-items: baseline; gap: 24px; flex-wrap: wrap; }
+  .sec-head .num {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--dim);
+    letter-spacing: 0.2em;
+  }
+  .sec-head h2 {
+    font-family: var(--font-display);
+    font-size: clamp(48px, 7vw, 96px);
+    line-height: 0.9;
+    letter-spacing: -0.005em;
+  }
+  .sec-head .tag {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border: 1px solid var(--line-strong);
+    border-radius: 100px;
+    color: var(--muted);
+  }
+  @media (max-width: 720px) {
+    .sec { padding: 80px 24px; }
+  }
+
+  /* ============ FIELD ============ */
+  .field-wrap {
+    background: var(--bg-deep);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 100px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .field-wrap::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(43, 138, 85, 0.12), transparent 70%);
+    pointer-events: none;
+  }
+
+  .field-container {
+    max-width: 800px; margin: 0 auto;
+    position: relative;
+  }
+
+  .field-header {
+    display: flex; justify-content: space-between; align-items: baseline;
+    margin-bottom: 28px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .field-header .formation { color: var(--gold); }
+
+  .field {
+    aspect-ratio: 3 / 4;
+    background: linear-gradient(180deg,
+      var(--field-dark) 0%,
+      var(--field-mid) 25%,
+      var(--field-dark) 50%,
+      var(--field-mid) 75%,
+      var(--field-dark) 100%
+    );
+    border: 2px solid rgba(250, 250, 248, 0.85);
+    border-radius: 12px;
+    position: relative;
+    overflow: hidden;
+    box-shadow:
+      0 30px 80px rgba(0,0,0,0.5),
+      inset 0 0 0 8px rgba(255,255,255,0.04);
+  }
+
+  /* Field markings */
+  .field::before {
+    /* center circle */
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 30%; aspect-ratio: 1;
+    border: 2px solid rgba(250, 250, 248, 0.85);
+    border-radius: 50%;
+  }
+  .field::after {
+    /* center line + dot */
+    content: '';
+    position: absolute;
+    top: 50%; left: 0; right: 0;
+    height: 2px;
+    background: rgba(250, 250, 248, 0.85);
+    box-shadow: 0 0 0 0 rgba(250,250,248,0.85);
+  }
+  .center-dot {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 8px; height: 8px;
+    background: var(--cream);
+    border-radius: 50%;
+    z-index: 1;
+  }
+  .penalty-top, .penalty-bot {
+    position: absolute; left: 50%;
+    transform: translateX(-50%);
+    width: 56%; height: 14%;
+    border: 2px solid rgba(250,250,248,0.85);
+  }
+  .penalty-top { top: 0; border-top: none; }
+  .penalty-bot { bottom: 0; border-bottom: none; }
+  .goal-top, .goal-bot {
+    position: absolute; left: 50%;
+    transform: translateX(-50%);
+    width: 28%; height: 6%;
+    border: 2px solid rgba(250,250,248,0.85);
+  }
+  .goal-top { top: 0; border-top: none; }
+  .goal-bot { bottom: 0; border-bottom: none; }
+
+  /* Player nodes */
+  .player {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+    z-index: 2;
+    transition: transform .25s ease;
+  }
+  .player:hover { transform: translate(-50%, -50%) scale(1.08); z-index: 5; }
+  .player .num {
+    width: clamp(42px, 7.5%, 60px);
+    aspect-ratio: 1;
+    margin: 0 auto;
+    border-radius: 14px;
+    background: var(--cream);
+    color: var(--bg-night);
+    font-family: var(--font-display);
+    font-size: clamp(20px, 3vw, 26px);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.4);
+    border: 2px solid rgba(255,255,255,0.9);
+    position: relative;
+    letter-spacing: 0.02em;
+  }
+  .player.captain .num {
+    background: var(--gradient);
+    color: var(--cream);
+    border-color: var(--gold);
+    box-shadow: 0 6px 20px rgba(141, 128, 236, 0.5), 0 0 0 3px var(--gold);
+  }
+  .player.captain .num::after {
+    content: 'C';
+    position: absolute;
+    top: -8px; right: -8px;
+    width: 20px; height: 20px;
+    background: var(--gold);
+    color: var(--bg-night);
+    font-family: var(--font-display);
+    font-size: 13px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+  }
+  .player .name {
+    margin-top: 8px;
+    font-family: var(--font-mono);
+    font-size: clamp(10px, 1.3vw, 12px);
+    letter-spacing: 0.08em;
+    color: var(--cream);
+    text-transform: uppercase;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.6);
+    font-weight: 700;
+  }
+
+  /* Positions - 4-4-2 */
+  /* Attack (top of field) */
+  .p-claude { top: 18%; left: 35%; }
+  .p-n8n    { top: 18%; left: 65%; }
+  /* Attacking mid */
+  .p-manus  { top: 38%; left: 15%; }
+  .p-plaud  { top: 38%; left: 38%; }
+  .p-eleven { top: 38%; left: 62%; }
+  .p-gemini { top: 38%; left: 85%; }
+  /* Defensive mid (defenders in 4-4-2 visual) */
+  .p-banana { top: 62%; left: 15%; }
+  .p-perp   { top: 62%; left: 38%; }
+  .p-fire   { top: 62%; left: 62%; }
+  .p-canva  { top: 62%; left: 85%; }
+  /* Goalkeeper */
+  .p-gpt    { top: 86%; left: 50%; }
+
+  .field-legend {
+    margin-top: 28px;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 16px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .field-legend .hint { color: var(--gold); }
+
+  /* ============ TOOL CARDS ============ */
+  .group { margin-bottom: 100px; }
+  .group:last-child { margin-bottom: 0; }
+
+  .grid {
+    display: grid;
+    gap: 24px;
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+  }
+  .grid.two { grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); }
+  .grid.one { grid-template-columns: 1fr; max-width: 720px; margin: 0 auto; }
+
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 36px;
+    position: relative;
+    transition: border-color .3s, transform .3s;
+    overflow: hidden;
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--tool-color, var(--gradient));
+    opacity: 0.8;
+  }
+  .card:hover {
+    border-color: var(--line-strong);
+    transform: translateY(-4px);
+  }
+  .card:hover::before { opacity: 1; }
+
+  .card .head {
+    display: flex; align-items: center; gap: 18px;
+    margin-bottom: 8px;
+  }
+  .card .jersey {
+    width: 56px; height: 56px;
+    border-radius: 14px;
+    background: var(--cream);
+    color: var(--bg-night);
+    font-family: var(--font-display);
+    font-size: 28px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    letter-spacing: 0.02em;
+    position: relative;
+  }
+  .card.captain .jersey {
+    background: var(--gradient);
+    color: var(--cream);
+    box-shadow: 0 0 0 2px var(--gold);
+  }
+  .card.captain .jersey::after {
+    content: 'C';
+    position: absolute;
+    top: -6px; right: -6px;
+    width: 22px; height: 22px;
+    background: var(--gold);
+    color: var(--bg-night);
+    font-family: var(--font-display);
+    font-size: 14px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .card .pos {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    color: var(--tool-color, var(--violet));
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .card h3 {
+    font-family: var(--font-display);
+    font-size: 52px;
+    letter-spacing: 0.01em;
+    line-height: 1;
+    color: var(--cream);
+  }
+
+  .card .tagline {
+    font-family: var(--font-body);
+    font-size: 16px;
+    color: var(--muted);
+    margin: 18px 0 24px;
+    padding-bottom: 24px;
+    border-bottom: 1px dashed var(--line);
+    line-height: 1.5;
+  }
+  .card .role {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--dim);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .card ul {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .card ul li {
+    font-size: 15px;
+    color: var(--cream);
+    padding-left: 24px;
+    position: relative;
+    line-height: 1.5;
+  }
+  .card ul li::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 10px;
+    width: 12px; height: 1px;
+    background: var(--tool-color, var(--cyan));
+  }
+
+  /* Tool colors */
+  .card.claude  { --tool-color: #D97757; }
+  .card.n8n     { --tool-color: #EA4B71; }
+  .card.manus   { --tool-color: #8D80EC; }
+  .card.plaud   { --tool-color: #34C4F9; }
+  .card.eleven  { --tool-color: #F5F5F5; }
+  .card.gemini  { --tool-color: #4285F4; }
+  .card.banana  { --tool-color: #F5D547; }
+  .card.perp    { --tool-color: #20808D; }
+  .card.fire    { --tool-color: #E63DE0; }
+  .card.canva   { --tool-color: #00C4CC; }
+  .card.gpt     { --tool-color: #74AA9C; }
+
+  /* ============ RESUMO ============ */
+  .resumo {
+    background: var(--bg-deep);
+    border-top: 1px solid var(--line);
+    padding: 120px 40px;
+  }
+  .resumo .inner { max-width: 1320px; margin: 0 auto; }
+  .resumo .grid-r {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+    margin-top: 60px;
+  }
+  .resumo .item {
+    padding: 32px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: rgba(255,255,255,0.015);
+    position: relative;
+  }
+  .resumo .item .layer {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .resumo .item h4 {
+    font-family: var(--font-display);
+    font-size: 40px;
+    color: var(--cream);
+    line-height: 0.95;
+    margin-bottom: 14px;
+    letter-spacing: 0.01em;
+  }
+  .resumo .item p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.55;
+  }
+  .resumo .item .arrow {
+    position: absolute;
+    top: 32px; right: 32px;
+    font-family: var(--font-mono);
+    color: var(--violet);
+    font-size: 18px;
+  }
+
+  /* ============ FOOTER ============ */
+  footer {
+    padding: 80px 40px 60px;
+    border-top: 1px solid var(--line);
+    background: var(--bg-night);
+  }
+  footer .inner {
+    max-width: 1320px; margin: 0 auto;
+    display: flex; justify-content: space-between; align-items: end;
+    gap: 32px; flex-wrap: wrap;
+  }
+  footer .signoff h5 {
+    font-family: var(--font-display);
+    font-size: clamp(48px, 8vw, 96px);
+    line-height: 0.9;
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 8px;
+  }
+  footer .signoff .tagline {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+  footer .credit {
+    text-align: right;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    color: var(--dim);
+    text-transform: uppercase;
+    line-height: 1.9;
+  }
+  footer .credit a { color: var(--cream); text-decoration: none; }
+  footer .credit a:hover { color: var(--gold); }
+  @media (max-width: 720px) {
+    footer .credit { text-align: left; }
+  }
+
+  /* ============ ANIM ============ */
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 6px 20px rgba(141, 128, 236, 0.5), 0 0 0 3px var(--gold); }
+    50%      { box-shadow: 0 6px 28px rgba(141, 128, 236, 0.8), 0 0 0 5px var(--gold); }
+  }
+  .player.captain .num { animation: pulse 2.4s ease-in-out infinite; }
+
+  /* Smooth scroll target offset */
+  section[id], article[id] { scroll-margin-top: 90px; }
+
+  /* Card highlight animation when targeted from field click */
+  @keyframes target-flash {
+    0%   { box-shadow: 0 0 0 0 rgba(141, 128, 236, 0); border-color: var(--line); }
+    25%  { box-shadow: 0 0 0 6px rgba(141, 128, 236, 0.35); border-color: var(--violet); }
+    100% { box-shadow: 0 0 0 0 rgba(141, 128, 236, 0); border-color: var(--line); }
+  }
+  .card.is-target {
+    animation: target-flash 1.6s ease-out;
+  }
+
+</style>
+</head>
+<body>
+
+<nav class="top">
+  <div class="inner">
+    <div class="brand">
+      <span class="dot"></span>
+      <span>@meresiam · AILA</span>
+    </div>
+    <div class="links">
+      <a href="#campo">Campo</a>
+      <a href="#ataque">Ataque</a>
+      <a href="#meio-av">Meio Av.</a>
+      <a href="#meio-def">Meio Def.</a>
+      <a href="#goleiro">Goleiro</a>
+      <a href="#resumo">Resumo</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ====================== HERO ====================== -->
+<header class="hero">
+  <div class="inner">
+    <div>
+      <div class="eyebrow">Convocação Oficial · Temporada 2026</div>
+      <h1>SELEÇÃO<br>DAS <span class="ias">IAs</span></h1>
+      <div class="sub">O TIME TITULAR QUE RODA TUDO POR AQUI</div>
+      <div class="meta">
+        <div class="item">
+          <div class="label">Técnico</div>
+          <div class="val">Raphael Meres</div>
+        </div>
+        <div class="item">
+          <div class="label">Formação</div>
+          <div class="val">4 — 4 — 2</div>
+        </div>
+        <div class="item">
+          <div class="label">Capitão</div>
+          <div class="val gold">Claude</div>
+        </div>
+        <div class="item">
+          <div class="label">Jogadores</div>
+          <div class="val">11</div>
+        </div>
+      </div>
+    </div>
+    <div class="stamp">
+      <span class="big">11</span>
+      Convocados<br>·<br>Brasil · 2026
+    </div>
+  </div>
+</header>
+
+<!-- ====================== CAMPO ====================== -->
+<section id="campo" class="field-wrap">
+  <div class="field-container">
+    <div class="field-header">
+      <span class="formation">Formação · 4-4-2</span>
+      <span>Capitão · <strong style="color:var(--gold)">Claude</strong></span>
+    </div>
+
+    <div class="field">
+      <div class="penalty-top"></div>
+      <div class="goal-top"></div>
+      <div class="penalty-bot"></div>
+      <div class="goal-bot"></div>
+      <div class="center-dot"></div>
+
+      <!-- ATAQUE -->
+      <a href="#claude" class="player captain p-claude">
+        <div class="num">9</div>
+        <div class="name">Claude</div>
+      </a>
+      <a href="#n8n" class="player p-n8n">
+        <div class="num">11</div>
+        <div class="name">n8n</div>
+      </a>
+
+      <!-- MEIO AVANÇADO -->
+      <a href="#manus" class="player p-manus">
+        <div class="num">7</div>
+        <div class="name">Manus</div>
+      </a>
+      <a href="#plaud" class="player p-plaud">
+        <div class="num">10</div>
+        <div class="name">Plaud</div>
+      </a>
+      <a href="#eleven" class="player p-eleven">
+        <div class="num">8</div>
+        <div class="name">ElevenLabs</div>
+      </a>
+      <a href="#gemini" class="player p-gemini">
+        <div class="num">22</div>
+        <div class="name">Gemini</div>
+      </a>
+
+      <!-- MEIO DEFENSIVO -->
+      <a href="#banana" class="player p-banana">
+        <div class="num">2</div>
+        <div class="name">NanoBanana</div>
+      </a>
+      <a href="#perp" class="player p-perp">
+        <div class="num">4</div>
+        <div class="name">Perplexity</div>
+      </a>
+      <a href="#fire" class="player p-fire">
+        <div class="num">5</div>
+        <div class="name">Fireflies</div>
+      </a>
+      <a href="#canva" class="player p-canva">
+        <div class="num">3</div>
+        <div class="name">Canva</div>
+      </a>
+
+      <!-- GOLEIRO -->
+      <a href="#gpt" class="player p-gpt">
+        <div class="num">1</div>
+        <div class="name">ChatGPT</div>
+      </a>
+    </div>
+
+    <div class="field-legend">
+      <span>Estádio · AILA Arena</span>
+      <span class="hint">Clique em um jogador ↓</span>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== ATAQUE ====================== -->
+<section id="ataque" class="sec">
+  <div class="sec-head">
+    <div class="left">
+      <span class="num">01 / 04</span>
+      <h2>ATAQUE</h2>
+    </div>
+    <span class="tag">⚔ Quem executa e cria</span>
+  </div>
+
+  <div class="grid two">
+    <article id="claude" class="card claude captain">
+      <div class="head">
+        <div class="jersey">9</div>
+        <div>
+          <div class="pos">Atacante · Camisa 9 · Capitão</div>
+          <h3>CLAUDE</h3>
+        </div>
+      </div>
+      <p class="tagline">Principal cérebro estratégico. O cara que pensa, escreve, programa e arquiteta antes de finalizar a jogada.</p>
+      <div class="role">Ideal pra</div>
+      <ul>
+        <li>Programação avançada</li>
+        <li>Arquitetura de sistemas</li>
+        <li>Prompts complexos</li>
+        <li>Escrita técnica</li>
+        <li>Brainstorming profundo</li>
+        <li>Análise lógica pesada</li>
+      </ul>
+    </article>
+
+    <article id="n8n" class="card n8n">
+      <div class="head">
+        <div class="jersey">11</div>
+        <div>
+          <div class="pos">Atacante · Camisa 11</div>
+          <h3>n8n</h3>
+        </div>
+      </div>
+      <p class="tagline">Motor de automação do time. O ponta que conecta tudo, integra APIs e faz a bola circular sozinha.</p>
+      <div class="role">Uso diário</div>
+      <ul>
+        <li>Criar agentes IA</li>
+        <li>Integrar APIs</li>
+        <li>WhatsApp automatizado</li>
+        <li>CRM</li>
+        <li>Pipelines de IA</li>
+        <li>Workflows empresariais</li>
+        <li>SDR automático</li>
+        <li>Integrações Supabase, Stripe, OpenAI etc</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<!-- ====================== MEIO AVANÇADO ====================== -->
+<section id="meio-av" class="sec">
+  <div class="sec-head">
+    <div class="left">
+      <span class="num">02 / 04</span>
+      <h2>MEIO AVANÇADO</h2>
+    </div>
+    <span class="tag">🎯 Inteligência e produção</span>
+  </div>
+
+  <div class="grid">
+    <article id="manus" class="card manus">
+      <div class="head">
+        <div class="jersey">7</div>
+        <div>
+          <div class="pos">Meio-Campo · Camisa 7</div>
+          <h3>MANUS</h3>
+        </div>
+      </div>
+      <p class="tagline">Executor autônomo pesado. Quando o lance é longo e exige ir até o fim sozinho, é ele que entra.</p>
+      <div class="role">Bom pra</div>
+      <ul>
+        <li>Pesquisas longas</li>
+        <li>Execução de tarefas multi-step</li>
+        <li>Automação operacional</li>
+        <li>Agentes mais "independentes"</li>
+      </ul>
+    </article>
+
+    <article id="plaud" class="card plaud">
+      <div class="head">
+        <div class="jersey">10</div>
+        <div>
+          <div class="pos">Meio-Campo · Camisa 10</div>
+          <h3>PLAUD</h3>
+        </div>
+      </div>
+      <p class="tagline">Seu cérebro externo. O camisa 10 que escuta, transcreve e transforma cada reunião em jogada.</p>
+      <div class="role">Uso diário</div>
+      <ul>
+        <li>Gravar reuniões</li>
+        <li>Transcrever ideias</li>
+        <li>Resumir calls</li>
+        <li>Transformar áudio em tarefas</li>
+        <li>Organização mental</li>
+      </ul>
+    </article>
+
+    <article id="eleven" class="card eleven">
+      <div class="head">
+        <div class="jersey">8</div>
+        <div>
+          <div class="pos">Meio-Campo · Camisa 8</div>
+          <h3>ELEVENLABS</h3>
+        </div>
+      </div>
+      <p class="tagline">Voz e áudio ultra realista. Quem dá voz aos agentes e narração aos vídeos virais.</p>
+      <div class="role">Ideal pra</div>
+      <ul>
+        <li>Clonagem de voz</li>
+        <li>Narração</li>
+        <li>Dublagem</li>
+        <li>Vídeos virais</li>
+        <li>Conteúdos multilíngues</li>
+        <li>Agentes com voz humana</li>
+      </ul>
+    </article>
+
+    <article id="gemini" class="card gemini">
+      <div class="head">
+        <div class="jersey">22</div>
+        <div>
+          <div class="pos">Meio-Campo · Camisa 22</div>
+          <h3>GEMINI</h3>
+        </div>
+      </div>
+      <p class="tagline">Pesquisa + contexto Google. O meia que enxerga o campo inteiro: texto, imagem e PDF ao mesmo tempo.</p>
+      <div class="role">Muito útil pra</div>
+      <ul>
+        <li>Análise multimodal</li>
+        <li>Leitura de PDFs</li>
+        <li>Contexto web</li>
+        <li>Integração Google Workspace</li>
+        <li>Raciocínio híbrido texto/imagem</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<!-- ====================== MEIO DEFENSIVO ====================== -->
+<section id="meio-def" class="sec">
+  <div class="sec-head">
+    <div class="left">
+      <span class="num">03 / 04</span>
+      <h2>MEIO DEFENSIVO</h2>
+    </div>
+    <span class="tag">🧠 Suporte, pesquisa e organização</span>
+  </div>
+
+  <div class="grid">
+    <article id="banana" class="card banana">
+      <div class="head">
+        <div class="jersey">2</div>
+        <div>
+          <div class="pos">Volante · Camisa 2</div>
+          <h3>NANOBANANA</h3>
+        </div>
+      </div>
+      <p class="tagline">Ferramenta criativa e experimental. O coringa que aparece com solução diferente quando o time precisa de criatividade.</p>
+      <div class="role">Boa pra</div>
+      <ul>
+        <li>Assets rápidos</li>
+        <li>Ideias visuais</li>
+        <li>Experimentação IA</li>
+        <li>Conteúdos diferentes pra social</li>
+      </ul>
+    </article>
+
+    <article id="perp" class="card perp">
+      <div class="head">
+        <div class="jersey">4</div>
+        <div>
+          <div class="pos">Zagueiro · Camisa 4</div>
+          <h3>PERPLEXITY</h3>
+        </div>
+      </div>
+      <p class="tagline">Analista de pesquisa rápida. Antes da bola subir, ele já validou a informação e organizou os links.</p>
+      <div class="role">Uso diário</div>
+      <ul>
+        <li>Buscar notícias</li>
+        <li>Validar informações</li>
+        <li>Pesquisas profundas</li>
+        <li>Links organizados</li>
+        <li>Benchmark de mercado</li>
+      </ul>
+    </article>
+
+    <article id="fire" class="card fire">
+      <div class="head">
+        <div class="jersey">5</div>
+        <div>
+          <div class="pos">Zagueiro · Camisa 5</div>
+          <h3>FIREFLIES</h3>
+        </div>
+      </div>
+      <p class="tagline">Inteligência de reuniões. Não deixa passar uma jogada combinada na conversa com o cliente.</p>
+      <div class="role">Ideal pra</div>
+      <ul>
+        <li>Gravar calls</li>
+        <li>Resumo automático</li>
+        <li>Separar tarefas</li>
+        <li>Acompanhar clientes</li>
+        <li>Produtividade do time</li>
+      </ul>
+    </article>
+
+    <article id="canva" class="card canva">
+      <div class="head">
+        <div class="jersey">3</div>
+        <div>
+          <div class="pos">Lateral · Camisa 3</div>
+          <h3>CANVA</h3>
+        </div>
+      </div>
+      <p class="tagline">Design operacional do time. O lateral que sobe pra atacar com carrosséis, apresentações e branding.</p>
+      <div class="role">Uso</div>
+      <ul>
+        <li>Carrosséis</li>
+        <li>Apresentações</li>
+        <li>Branding</li>
+        <li>Social media</li>
+        <li>Materiais comerciais</li>
+        <li>Edição rápida com IA</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<!-- ====================== GOLEIRO ====================== -->
+<section id="goleiro" class="sec">
+  <div class="sec-head">
+    <div class="left">
+      <span class="num">04 / 04</span>
+      <h2>GOLEIRO</h2>
+    </div>
+    <span class="tag">🧤 Coringa que segura o jogo</span>
+  </div>
+
+  <div class="grid one">
+    <article id="gpt" class="card gpt">
+      <div class="head">
+        <div class="jersey">1</div>
+        <div>
+          <div class="pos">Goleiro · Camisa 1</div>
+          <h3>CHATGPT</h3>
+        </div>
+      </div>
+      <p class="tagline">Ferramenta coringa que dá pra segurar o jogo de forma mais barata. Seu novo Google — em qualquer minuto da partida.</p>
+      <div class="role">Uso diário</div>
+      <ul>
+        <li>Seu novo Google</li>
+        <li>Prompts</li>
+        <li>Código</li>
+        <li>Copy</li>
+        <li>Pesquisa</li>
+        <li>Planejamento</li>
+        <li>Organização</li>
+        <li>IA multimodal</li>
+        <li>Resolução de problemas</li>
+        <li>Suporte operacional geral</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<!-- ====================== RESUMO ====================== -->
+<section id="resumo" class="resumo">
+  <div class="inner">
+    <div class="sec-head" style="margin-bottom: 0; border: none; padding-bottom: 0;">
+      <div class="left">
+        <span class="num">Esquema Tático</span>
+        <h2>A LÓGICA DA SELEÇÃO</h2>
+      </div>
+      <span class="tag">🏆 Como o time se monta</span>
+    </div>
+
+    <div class="grid-r">
+      <div class="item">
+        <div class="arrow">→</div>
+        <div class="layer">Ataque</div>
+        <h4>EXECUTAM<br>E CRIAM</h4>
+        <p>Ferramentas que finalizam jogada: viram código, viram automação, viram entrega real.</p>
+      </div>
+      <div class="item">
+        <div class="arrow">→</div>
+        <div class="layer">Meio Avançado</div>
+        <h4>INTELIGÊNCIA E PRODUÇÃO</h4>
+        <p>Quem organiza o jogo, dá assistência e produz contexto, voz, pesquisa e raciocínio multimodal.</p>
+      </div>
+      <div class="item">
+        <div class="arrow">→</div>
+        <div class="layer">Meio Defensivo</div>
+        <h4>SUPORTE<br>E PESQUISA</h4>
+        <p>Base que sustenta o time: pesquisa, organização de reuniões, design operacional e experimentação.</p>
+      </div>
+      <div class="item">
+        <div class="arrow">→</div>
+        <div class="layer">Goleiro</div>
+        <h4>SEGURA<br>O JOGO</h4>
+        <p>Coringa barato e versátil — pega tudo que sobra em qualquer canto do gramado.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== FOOTER ====================== -->
+<footer>
+  <div class="inner">
+    <div class="signoff">
+      <h5>SUA EMPRESA,<br>AI DRIVEN.</h5>
+      <div class="tagline">AILA · Artificial Intelligence Labs & Acceleration</div>
+    </div>
+    <div class="credit">
+      Convocação por<br>
+      <a href="https://instagram.com/meresiam" target="_blank">@meresiam</a><br>
+      Brasil · Maio · 2026
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Helper: pushState pode falhar em iframes sandboxed (ex: prévia do Claude).
+  // Encapsula pra não quebrar o scroll caso o ambiente bloqueie.
+  function safePushHash(hash) {
+    try { history.pushState(null, '', hash); } catch (err) { /* sandbox */ }
+  }
+
+  // Click em qualquer jogador do campo → scroll suave até o card + flash de destaque
+  document.querySelectorAll('.player').forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      var href = link.getAttribute('href');
+      if (!href || !href.startsWith('#')) return;
+      var target = document.querySelector(href);
+      if (!target) return;
+
+      e.preventDefault();
+
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      safePushHash(href);
+
+      // Remove flash de qualquer card anterior e aplica no novo
+      document.querySelectorAll('.card.is-target').forEach(function (c) {
+        c.classList.remove('is-target');
+      });
+      // Força reflow pra animação reiniciar caso clique no mesmo card 2x
+      void target.offsetWidth;
+      target.classList.add('is-target');
+
+      setTimeout(function () {
+        target.classList.remove('is-target');
+      }, 1800);
+    });
+  });
+
+  // Mesma lógica pros links da nav (consistência)
+  document.querySelectorAll('nav.top a[href^="#"]').forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      var href = link.getAttribute('href');
+      var target = document.querySelector(href);
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      safePushHash(href);
+    });
+  });
+</script>
+
+</body>
+</html>
